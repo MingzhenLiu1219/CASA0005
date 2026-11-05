@@ -1,0 +1,44 @@
+---
+title: "hmw4_script"
+output: html_document
+---
+
+# Preparation
+## Load libraries
+```{r}
+library(tidyverse)
+library(sf)
+library(janitor)
+library(countrycode)
+```
+
+## Read data
+```{r}
+HDI <- read_csv("hmw4_data/HDR25_Composite_indices_complete_time_series.csv", 
+                na = " ", )
+country <- st_read("hmw4_data/World_Countries_Generalized.shp")
+```
+
+## Select columns
+```{r}
+HDIcols<- HDI %>%
+  clean_names() %>%
+  select(iso3, country, gii_2019, gii_2010) %>%
+  mutate(difference = gii_2019 - gii_2010) %>%
+  mutate(iso = countrycode(iso3, origin = 'iso3c', destination = 'iso2c'))
+```
+
+# Join csv to shp
+```{r}
+Join_HDI <- country %>% 
+  clean_names() %>%
+  left_join(., 
+            HDIcols,
+            by = c("iso" = "iso"))
+```
+
+# Present data
+```{r}
+summary(Join_HDI)
+```
+
