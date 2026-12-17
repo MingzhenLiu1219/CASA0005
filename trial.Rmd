@@ -3,3 +3,8 @@ title: "trial"
 output: html_document
 ---
 
+```{r}
+a <- 1+1
+b <- a+1
+```
+
